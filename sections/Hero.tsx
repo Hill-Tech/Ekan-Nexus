@@ -4,7 +4,7 @@ const Hero: React.FC = () => {
   return (
     <section id="hero" className="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[100vh] pt-20">
       {/* Content Column */}
-      <div className="flex flex-col space-y-8 animate-[fadeIn_1s_ease-out]">
+      <div className="relative z-20 flex flex-col space-y-8 animate-[fadeIn_1s_ease-out]">
         {/* System Status Badge */}
         <div className="inline-flex items-center space-x-3 px-4 py-2 glass-panel rounded-full w-fit border-l-4 border-brand">
           <span className="flex h-2 w-2 rounded-full bg-brand animate-blink"></span>
@@ -56,7 +56,7 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Visualization Column */}
-      <div className="relative flex justify-center items-center h-[500px]">
+      <div className="absolute inset-0 z-0 flex justify-center items-center opacity-20 pointer-events-none lg:static lg:opacity-100 lg:pointer-events-auto lg:h-[500px]">
         {/* Neural Core Wrapper */}
         <div className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] lg:w-[450px] lg:h-[450px] animate-float will-change-transform">
           {/* Glowing Core Sphere */}

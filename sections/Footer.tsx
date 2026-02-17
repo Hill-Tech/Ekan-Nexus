@@ -1,9 +1,12 @@
 import React from 'react';
+import { useInView } from '../hooks/useInView';
 
 const Footer: React.FC = () => {
+  const { ref, isInView } = useInView(0.1);
+
   return (
-    <footer className="w-full border-t border-white/10 py-12 px-6 bg-void relative z-20">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+    <footer className="w-full border-t border-white/10 py-12 px-6 bg-void relative z-20" ref={ref}>
+      <div className={`max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 reveal ${isInView ? 'active' : ''}`}>
         
         {/* Branding Area */}
         <div className="flex flex-col gap-2 items-center md:items-start">

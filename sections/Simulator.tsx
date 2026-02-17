@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { RiskLevel } from '../types';
+import { useInView } from '../hooks/useInView';
 
 const Simulator: React.FC = () => {
+  const { ref, isInView } = useInView(0.2);
   const [capital, setCapital] = useState<number>(5000);
   const [risk, setRisk] = useState<RiskLevel>('low');
 
@@ -19,8 +21,8 @@ const Simulator: React.FC = () => {
   const projectedYield = Math.floor(capital * riskSettings.multiplier);
 
   return (
-    <section className="py-24 px-4 md:px-8 flex justify-center bg-void/50" id="simulator">
-      <div className="glass-panel w-full max-w-6xl rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row gap-12 items-center relative overflow-hidden border border-brand/10">
+    <section className="py-24 px-4 md:px-8 flex justify-center bg-void/50" id="simulator" ref={ref}>
+      <div className={`glass-panel w-full max-w-6xl rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row gap-12 items-center relative overflow-hidden border border-brand/10 reveal ${isInView ? 'active' : ''}`}>
         
         {/* Input Area */}
         <div className="w-full lg:w-2/5 space-y-10 relative z-10">
